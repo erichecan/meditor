@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "MarkdownPro Studio",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "AI to Professional Document — Dual-mode Editor + AI Trace Removal + PDF Export",
+    "description": "Extension description"
+  }
+}

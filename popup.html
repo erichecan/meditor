@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkdownPro Studio</title>
+  <link rel="stylesheet" href="css/popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="popup-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="3" width="20" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 8v8l2.5-3 2.5 3V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 12h2m0 0v-4m0 4l2-4m0 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="popup-title">MarkdownPro</span>
+      </div>
+    </header>
+
+    <!-- Clipboard detection -->
+    <div id="clipboard-banner" class="clipboard-banner hidden">
+      <div class="clipboard-icon">📋</div>
+      <div class="clipboard-text">
+        <strong>检测到 Markdown 内容</strong>
+        <span class="clipboard-preview" id="clipboard-preview"></span>
+      </div>
+      <button id="btn-paste-edit" class="btn btn-primary btn-sm">粘贴并编辑 →</button>
+    </div>
+
+    <!-- No markdown detected -->
+    <div id="no-clipboard" class="no-clipboard">
+      <p class="no-clipboard-hint">复制 AI 生成的 Markdown，然后点击此插件</p>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="popup-actions">
+      <button id="btn-new-doc" class="btn btn-action">
+        <span class="action-icon">✨</span>
+        <span>新建文档</span>
+      </button>
+      <button id="btn-open-file" class="btn btn-action">
+        <span class="action-icon">📂</span>
+        <span>打开文件</span>
+      </button>
+      <button id="btn-open-editor" class="btn btn-action">
+        <span class="action-icon">📝</span>
+        <span>打开编辑器</span>
+      </button>
+    </div>
+    <input type="file" id="file-input" accept=".md,.markdown,.txt" style="display:none">
+
+    <!-- Recent documents -->
+    <div class="recent-section">
+      <h3 class="section-title">最近文档</h3>
+      <div id="recent-list" class="recent-list">
+        <p class="empty-hint">暂无文档</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "MarkdownPro Studio",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "AI 内容转专业文档 — 双模编辑器 + AI 痕迹清除 + PDF 导出",
+    "description": "Extension description"
+  }
+}

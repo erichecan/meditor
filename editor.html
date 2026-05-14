@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkdownPro Studio</title>
+  <link rel="stylesheet" href="lib/vditor/dist/index.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <!-- Google Fonts removed: MV3 CSP blocks external stylesheets on extension pages -->
+</head>
+<body>
+  <!-- ===== Top Bar ===== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="3" width="20" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 8v8l2.5-3 2.5 3V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 12h2m0 0v-4m0 4l2-4m0 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>MarkdownPro Studio</span>
+      </div>
+      <div class="doc-title-wrap">
+        <input type="text" id="doc-title" class="doc-title-input" value="未命名文档"
+               placeholder="文档标题…" data-i18n-placeholder="docTitlePlaceholder">
+        <span class="save-indicator" id="save-indicator" data-i18n="saved">已保存</span>
+        <div class="topbar-divider"></div>
+        <div class="recent-docs-wrap" id="recent-docs-wrap">
+          <button class="topbar-btn recent-docs-btn" id="btn-recent-docs"
+                  title="最近文档" data-i18n-title="recentDocsTip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span data-i18n="recentDocsTip">最近文档</span>
+          </button>
+          <div class="recent-docs-dropdown" id="recent-docs-dropdown">
+            <button class="recent-new-btn" id="btn-new-doc">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span data-i18n="newDoc">新建文档</span>
+            </button>
+            <button class="recent-new-btn" id="btn-open-local-file">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>打开本地文件</span>
+            </button>
+            <input type="file" id="local-file-input" accept=".md,.markdown,.txt" style="display:none">
+            <div class="recent-divider"></div>
+            <div class="recent-list" id="recent-docs-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <!-- Local file badge -->
+      <span class="local-file-badge" id="local-file-badge" style="display:none"></span>
+
+      <!-- Group 1: File actions -->
+      <button class="topbar-btn btn-save" id="btn-save"
+              data-i18n="saveBtn" data-i18n-title="saveBtnTip" title="保存到本地文件 (Ctrl+S)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        <span data-i18n="saveBtn">保存</span>
+      </button>
+
+      <div class="topbar-divider"></div>
+
+      <!-- Group 2: Content tools (icon-only) -->
+      <button class="topbar-btn btn-preview-toggle" id="btn-preview-toggle"
+              title="预览模式 — 可自由选取文字复制，无 Markdown 符号">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+      <button class="topbar-btn btn-copy-rich" id="btn-copy-rich"
+              title="一键复制全文富文本（可直接粘贴到邮件/Word/飞书）">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+      </button>
+
+      <div class="topbar-divider"></div>
+
+      <!-- Group 3: Status & settings (icon-only) -->
+      <button class="topbar-btn ai-badge" id="btn-ai-toggle"
+              title="AI 痕迹扫描" data-i18n-title="aiBadgeTip">
+        <span class="ai-badge-label">AI <strong id="ai-count">0</strong></span>
+      </button>
+      <button class="topbar-btn btn-icon" id="btn-theme" title="切换明暗主题">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="topbar-btn btn-icon" id="btn-lang" title="Switch Language / 切换语言">
+        <span id="lang-switch-label" data-i18n="langSwitchLabel">EN</span>
+      </button>
+
+      <div class="topbar-divider"></div>
+
+      <!-- Group 4: Export -->
+      <div class="dropdown" id="export-dropdown">
+        <button class="topbar-btn btn-export" id="btn-export"
+                title="导出" data-i18n-title="exportBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-i18n="exportBtn">导出</span>
+        </button>
+        <div class="dropdown-menu" id="export-menu">
+          <button class="dropdown-item" data-action="pdf">
+            <span>📄</span> <span data-i18n="exportPDF">导出 PDF</span>
+          </button>
+          <button class="dropdown-item" data-action="html">
+            <span>🌐</span> <span data-i18n="exportHTML">导出 HTML</span>
+          </button>
+          <button class="dropdown-item" data-action="md">
+            <span>📝</span> <span data-i18n="exportMarkdown">导出 Markdown</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main class="main-layout">
+    <!-- Editor -->
+    <div class="editor-container" id="editor-container">
+      <div id="vditor"></div>
+    </div>
+
+    <!-- Rich Preview Panel (shown when preview mode is active) -->
+    <div class="rich-preview-panel" id="rich-preview-panel" style="display:none">
+      <div class="rich-preview-content" id="rich-preview-content"></div>
+    </div>
+
+    <!-- Resize Handle -->
+    <div class="resize-handle" id="resize-handle"></div>
+
+    <!-- AI Scanner Sidebar -->
+    <aside class="ai-sidebar" id="ai-sidebar">
+      <div class="sidebar-header">
+        <h3>🧹 <span data-i18n="sidebarTitle">AI 痕迹扫描</span></h3>
+        <button class="sidebar-close" id="btn-sidebar-close">✕</button>
+      </div>
+      <div class="sidebar-summary" id="sidebar-summary">
+        <div class="summary-count">
+          <span class="count-number" id="sidebar-count">0</span>
+          <span class="count-label" data-i18n="issuesUnit">处 AI 痕迹</span>
+        </div>
+        <div class="summary-actions">
+          <button class="btn btn-clean" id="btn-clean-all" data-i18n="cleanAll">一键清除</button>
+          <button class="btn btn-outline" id="btn-rescan" data-i18n="rescan">重新扫描</button>
+        </div>
+      </div>
+      <div class="sidebar-results" id="sidebar-results">
+        <!-- Dynamically populated -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Status Bar ===== -->
+  <footer class="statusbar" id="statusbar">
+    <div class="statusbar-left">
+      <span id="status-mode">即时渲染模式</span>
+      <span class="status-divider">|</span>
+      <span id="status-words">0 字</span>
+    </div>
+    <div class="statusbar-right">
+      <span id="status-lang" data-i18n="langLabel">中文</span>
+    </div>
+  </footer>
+
+  <!-- ===== Toast Notifications ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <!-- error-handler MUST load first — suppresses Vditor's unhandled rejections before Vditor loads -->
+  <script src="js/error-handler.js"></script>
+  <!-- Pre-load icon sprite so it's in DOM before Vditor toolbar renders -->
+  <!-- id="vditorIconScript" prevents Vditor from re-loading via sync XHR (which violates MV3 CSP) -->
+  <script id="vditorIconScript" src="lib/vditor/dist/js/icons/ant.js"></script>
+  <script src="lib/vditor/dist/index.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ai-rules.js"></script>
+  <script src="js/ai-cleaner.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

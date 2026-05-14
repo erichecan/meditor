@@ -1,0 +1,155 @@
+/* ===== Print Styles — PDF Export ===== */
+/* Only document content is shown; all UI chrome is hidden */
+
+@media print {
+  /* Hide all UI */
+  .topbar,
+  .statusbar,
+  .ai-sidebar,
+  .vditor-toolbar,
+  .toast-container,
+  .vditor-tip,
+  .vditor-counter {
+    display: none !important;
+  }
+
+  /* Reset layout */
+  html, body {
+    height: auto;
+    overflow: visible;
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-size: 12pt;
+  }
+
+  .main-layout {
+    position: static;
+    display: block;
+  }
+
+  .editor-container {
+    overflow: visible;
+  }
+
+  #vditor {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .vditor {
+    height: auto !important;
+  }
+
+  .vditor-ir,
+  .vditor-wysiwyg,
+  .vditor-sv {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-family: 'Noto Serif SC', 'Source Serif Pro', Georgia, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.7 !important;
+  }
+
+  .vditor-ir pre.vditor-reset,
+  .vditor-wysiwyg pre.vditor-reset {
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Page settings */
+  @page {
+    size: A4;
+    margin: 2cm 2.5cm;
+  }
+
+  /* Heading styles */
+  h1 {
+    font-size: 22pt !important;
+    font-weight: 700 !important;
+    margin-bottom: 8pt !important;
+    color: #111 !important;
+    border-bottom: 1.5pt solid #ddd !important;
+    padding-bottom: 6pt !important;
+  }
+
+  h2 {
+    font-size: 16pt !important;
+    font-weight: 600 !important;
+    margin-top: 16pt !important;
+    margin-bottom: 6pt !important;
+    color: #222 !important;
+  }
+
+  h3 {
+    font-size: 13pt !important;
+    font-weight: 600 !important;
+    margin-top: 12pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  /* Clean links for print */
+  a {
+    color: #1a1a1a !important;
+    text-decoration: none !important;
+  }
+
+  /* Code blocks */
+  pre, code {
+    font-size: 9pt !important;
+    background: #f5f5f5 !important;
+    border: 0.5pt solid #ddd !important;
+  }
+
+  pre {
+    padding: 8pt !important;
+    border-radius: 4pt !important;
+    page-break-inside: avoid;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    border: 0.5pt solid #ccc !important;
+    padding: 5pt 8pt !important;
+    font-size: 10pt !important;
+  }
+
+  th {
+    background: #f0f0f0 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Remove AI highlights */
+  .ai-highlight,
+  .ai-highlight-high,
+  .ai-highlight-low {
+    background: transparent !important;
+    border-bottom: none !important;
+  }
+
+  /* Page breaks */
+  h1, h2 {
+    page-break-after: avoid;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Blockquotes */
+  blockquote {
+    border-left: 3pt solid #ddd !important;
+    padding-left: 12pt !important;
+    color: #555 !important;
+    font-style: italic;
+  }
+}
