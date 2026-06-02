@@ -656,57 +656,59 @@
   function initDropZone() {
     const container = document.getElementById('editor-container');
 
-    // Use capture phase so our handlers run before Vditor's internal drag handlers
-    document.addEventListener('dragover', (e) => {
-      if (!container.contains(e.target)) return;
-      const hasFile = Array.from(e.dataTransfer.items).some(i => i.kind === 'file');
-      if (!hasFile) return;
+    // Detect an external-file drag the same way Vditor does internally — checking
+    // dataTransfer.types is reliable during dragover, whereas reading items[].kind
+    // is not guaranteed for OS file drags before the drop fires.
+    const isFileDrag = (e) =>
+      !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files'));
+
+    // Listen on window in the capture phase: we intercept the whole panel (not just
+    // the editor box) and run before Vditor's own drop handler so it can't grab the
+    // file as an image upload.
+    window.addEventListener('dragenter', (e) => {
+      if (!isFileDrag(e)) return;
       e.preventDefault();
       e.stopPropagation();
       container.classList.add('drag-over');
     }, true);
 
-    document.addEventListener('dragleave', (e) => {
-      if (!container.contains(e.target)) return;
-      if (!container.contains(e.relatedTarget)) {
-        container.classList.remove('drag-over');
-      }
+    window.addEventListener('dragover', (e) => {
+      if (!isFileDrag(e)) return;
+      e.preventDefault(); // required, otherwise the browser opens the file instead of firing drop
+      e.stopPropagation();
+      e.dataTransfer.dropEffect = 'copy';
+      container.classList.add('drag-over');
     }, true);
 
-    document.addEventListener('drop', async (e) => {
-      if (!container.contains(e.target)) return;
+    window.addEventListener('dragleave', (e) => {
+      // relatedTarget is null only when the pointer leaves the window entirely
+      if (e.relatedTarget === null) container.classList.remove('drag-over');
+    }, true);
+
+    window.addEventListener('drop', async (e) => {
+      if (!isFileDrag(e)) return;
       e.preventDefault();
       e.stopPropagation();
       container.classList.remove('drag-over');
 
-      const items = Array.from(e.dataTransfer.items);
-      const mdItem = items.find(i =>
-        i.kind === 'file' && /\.(md|markdown|txt)$/i.test(
-          (e.dataTransfer.files[items.indexOf(i)] || {}).name || ''
-        )
-      ) || items.find(i => i.kind === 'file');
-
-      if (!mdItem) {
-        showToast('仅支持 .md / .txt 文件', 'error');
+      const file = (Array.from(e.dataTransfer.files || []))
+        .find(f => /\.(md|markdown|txt)$/i.test(f.name));
+      if (!file) {
+        showToast('仅支持 .md / .markdown / .txt 文件', 'error');
         return;
       }
 
-      // Try to get FileSystemFileHandle for save-back capability
+      // Try to get a writable FileSystemFileHandle for save-back capability
       let handle = null;
-      if (mdItem.getAsFileSystemHandle) {
-        try { handle = await mdItem.getAsFileSystemHandle(); } catch (_) {}
-      }
-
-      const file = mdItem.getAsFile();
-      if (!file || !/\.(md|markdown|txt)$/i.test(file.name)) {
-        showToast('仅支持 .md / .txt 文件', 'error');
-        return;
+      const item = Array.from(e.dataTransfer.items || []).find(i => i.kind === 'file');
+      if (item && item.getAsFileSystemHandle) {
+        try { handle = await item.getAsFileSystemHandle(); } catch (_) {}
       }
 
       const reader = new FileReader();
       reader.onload = (ev) => {
         const content = ev.target.result;
-        if (!content) return;
+        if (content == null) return;
         waitForVditor(() => {
           vditor.setValue(content);
           const title = file.name.replace(/\.(md|markdown|txt)$/i, '');
