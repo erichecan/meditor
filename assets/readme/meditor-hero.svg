@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Markdown Pro</title><desc id="desc">Markdown source transforms into a clean document preview.</desc>
+  <rect width="1200" height="320" rx="24" fill="#f4f1eb"/><path d="M770 0h430v320H770z" fill="#e7e1d7"/>
+  <text x="64" y="104" fill="#242525" font-family="system-ui,sans-serif" font-size="46" font-weight="700">Markdown Pro</text>
+  <text x="66" y="145" fill="#656761" font-family="system-ui,sans-serif" font-size="19">Write once. Read it as a document.</text>
+  <rect x="64" y="190" width="570" height="86" rx="12" fill="#fff" stroke="#d8d2c7"/>
+  <text x="91" y="227" fill="#59687a" font-family="ui-monospace,monospace" font-size="19"># Clear writing</text><text x="91" y="255" fill="#59687a" font-family="ui-monospace,monospace" font-size="16">Paste Markdown and shape the result.</text>
+  <path d="M660 233h70" stroke="#bc7f38" stroke-width="3"/><path d="m719 222 12 11-12 11" fill="none" stroke="#bc7f38" stroke-width="3"/>
+  <rect x="788" y="43" width="340" height="234" rx="14" fill="#fff" stroke="#d3cec4"/>
+  <text x="821" y="93" fill="#252725" font-family="Georgia,serif" font-size="28" font-weight="700">Clear writing</text><path d="M822 111h265" stroke="#bd813c" stroke-width="3"/>
+  <text x="822" y="148" fill="#666963" font-family="system-ui,sans-serif" font-size="15">A focused page for ideas,</text><text x="822" y="171" fill="#666963" font-family="system-ui,sans-serif" font-size="15">notes, and finished documents.</text>
+  <rect x="822" y="198" width="132" height="32" rx="8" fill="#f1ece3"/><text x="839" y="219" fill="#79603f" font-family="system-ui,sans-serif" font-size="13">PDF · HTML · MD</text>
+</svg>
