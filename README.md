@@ -2,9 +2,9 @@
 
 ![Markdown Pro editing and preview canvas](assets/readme/meditor-hero.svg)
 
-> A Chrome side panel for turning Markdown into a polished, editable document.
+> Write Markdown in Chrome, preview it as you edit, and export a polished document.
 
-Markdown Pro is a Chrome extension for writing and refining Markdown in the browser. Its product brief describes live Markdown rendering, AI-style wording checks, and export options for PDF, HTML, and Markdown.
+Markdown Pro is a browser side panel with live rendering, wording review, and export options for PDF, HTML, and Markdown.
 
 ## Features
 
@@ -13,7 +13,7 @@ Markdown Pro is a Chrome extension for writing and refining Markdown in the brow
 - Export or copy content in document-friendly formats
 - Keep the editor one click away in Chrome’s side panel
 
-## Install locally
+## Install the extension
 
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Choose **Load unpacked**.
@@ -21,7 +21,3 @@ Markdown Pro is a Chrome extension for writing and refining Markdown in the brow
 4. Open the extension from Chrome’s side panel.
 
 The extension uses Manifest V3. Its editor page is `editor.html`.
-
-## 工程方法
-
-我做复杂系统坚持架构先行：先定边界与契约，再用类型检查、单元测试和 CI 持续验证规则；每一步都可检查，最后由人审阅实际结果。
